@@ -1,0 +1,70 @@
+<Publish>
+	<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
+	<ModId Value="165080" />
+	<!--Name of the mod to display to players-->
+	<DisplayName Value="Hearse Fix" />
+	<!--Short description of the mod-->
+	<ShortDescription Value="Removes dead cims a hearse can never reach, such as bodies in a few buildings the game can't route to. Not a corpse remover: without a working cemetery, your dead stay." />
+	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
+	<LongDescription>
+Fixes "Waiting for a hearse" icons that never go away, on dead cims no hearse will ever collect.
+
+**Why it happens**
+When a cim dies, the game looks for a road route from a cemetery or crematorium with a free hearse to the body. For a few specific buildings that route is never found, even with plenty of free hearses nearby. The game keeps trying, less and less often, forever. The icon stays, and every resident who dies there later gets stuck the same way.
+
+There are also "ghost" bodies: dead cims with no location at all, not in a building, a vehicle or on foot. No hearse can ever find them. They have no icon, so you'd never know they're there.
+
+**This is not a corpse remover**
+Without a working cemetery, your dead stay where they are. The automatic fix never removes a body when:
+- there's no cemetery or crematorium, or Import City Services is off
+- your cemeteries are full, or all hearses are out
+- the only cemeteries with free hearses are limited to other districts
+- a hearse was sent but got stuck in traffic, or was removed by a traffic mod
+
+Those are yours to fix. A full cemetery shows itself quickly anyway: hundreds of hearse icons.
+
+**What it does**
+- **Remove stuck dead automatically** (on by default): every few in-game hours, removes bodies the game never sent a hearse to, for the time set below, while a cemetery that may serve them had free hearses. Bodies with no location are removed too.
+- **Wait before removing**: 1 to 6 in-game months, 3 by default. Lower is faster; higher gives the game, and you, more time.
+- **Remove long-waiting dead now**: a button that removes every body that has waited that long, whatever the reason. Use it if you just want them gone; it asks first.
+- **Scan**: lists every dead cim waiting for a hearse, by address, and which ones are stuck. Full details go to the HearseFix log.
+
+Removed bodies are taken out the same way a cemetery does when it processes one, and the icon goes with them.
+
+**Tested**
+In my 160k city, two buildings kept their hearse icons for months while the rest of the city's dead were collected normally. The scan also found 25 ghost bodies that even Citizen Cleaner didn't remove. The fix cleared all of them, and every new death in those two buildings is cleared the same way.
+
+**Notes**
+- Dead cims stuck inside a hospital are a different game bug: the hospital never processes them. This mod leaves hospitals alone; my **Stuck Patients Fix** handles those.
+- Nothing is stored in your save, so you can remove the mod at any time.
+- The game itself keeps track of how long a body has waited, so the button works right after loading a city. Only the automatic option's last check (about 18 in-game hours with free hearses around) starts over when you load.
+- Game version lock: the fix only runs on the game versions the mod was tested on (1.6.2f1, the 1.6.3f1 beta, 1.6.4f1 and 1.7.0f1). After a game patch it switches off automatically (Scan still works) until I've checked whether Paradox fixed the bug and published an update.
+
+Enjoy!
+This mod was created with the assistance of AI.
+	</LongDescription>
+	<!--Thumbnail-->
+	<Thumbnail Value="Properties/thumbnail.png" />
+	<!--Screenshot, can be set multiple times-->
+	<Screenshot Value="Properties/thumbnail.png" />
+	<!--Tag, can be set multiple times-->
+	<Tag Value="Code Mod" />
+	<!--Link to the forum post where the mod can be discussed-->
+	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/hearse-fix-clears-dead-cims-no-hearse-will-ever-reach.1947225/" />
+	<!--Version of the mod-->
+	<ModVersion Value="1.1.3" />
+	<!--Recommended version of the base game to use the mod-->
+	<GameVersion Value="1.7.*" />
+	<!--Dependency for the mod, can be set multiple times-->
+	<Dependency Id="" />
+	<!--Required DLC, can be set multiple times-->
+	<RequiredDLC Value="" />
+	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
+	<ChangeLog>
+- Now runs on game version 1.7.0f1. I checked the new game code: the Park Adventures update didn't touch the code behind this bug, so the fix is still needed. Nothing else changed.
+	</ChangeLog>
+	<!--External link, can be set multiple times-->
+	<ExternalLink Type="kofi" Url="https://ko-fi.com/martin44448888" />
+	<!--Supported values Public, Private, Unlisted-->
+	<AccessLevel Value="Public" />
+</Publish>
